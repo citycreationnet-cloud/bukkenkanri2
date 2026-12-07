@@ -12,86 +12,70 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <style>
     :root {
-      --primary: #5b7fff;
-      --primary-light: #7c5ef0;
-      --accent: #5b7fff;
-      --accent-light: #7c9fff;
-      --bg: #0d1520;
-      --bg2: #111d2e;
-      --bg3: #162540;
-      --card: #19253a;
-      --card2: #1e2d45;
-      --sidebar: #0d1520;
-      --text: #d0dcea;
-      --text-muted: #8aa0bb;
-      --border: #233550;
-      --border2: #2a4060;
-      --success: #34d399;
-      --warning: #f59e0b;
-      --danger: #f87171;
-      --info: #60a5fa;
-      --purple: #8b5cf6;
+      --primary: #1a3a5c;
+      --primary-light: #2c5282;
+      --accent: #d4a017;
+      --accent-light: #e8b93d;
+      --bg: #f0f4f8;
+      --card: #ffffff;
+      --sidebar: #1a3a5c;
+      --text: #2d3748;
+      --text-muted: #718096;
+      --border: #e2e8f0;
+      --success: #38a169;
+      --warning: #dd6b20;
+      --danger: #e53e3e;
+      --info: #3182ce;
       --radius: 8px;
-      --shadow: 0 1px 6px rgba(0,0,0,0.3);
-      --shadow-md: 0 4px 20px rgba(0,0,0,0.5);
+      --shadow: 0 1px 6px rgba(0,0,0,0.08);
+      --shadow-md: 0 4px 16px rgba(0,0,0,0.12);
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, 'Hiragino Kaku Gothic ProN', 'Yu Gothic UI', 'Meiryo', sans-serif;
       background: var(--bg); color: var(--text);
-      display: flex; flex-direction: column; height: 100vh; overflow: hidden; font-size: 14px;
+      display: flex; height: 100vh; overflow: hidden; font-size: 14px;
     }
 
-    /* ── Top Nav ── */
-    .top-nav {
-      background: var(--bg2); border-bottom: 1px solid var(--border);
-      display: flex; flex-direction: column; flex-shrink: 0;
-    }
-    .top-nav-header {
-      display: flex; align-items: center; gap: 12px;
-      padding: 8px 16px; border-bottom: 1px solid var(--border);
-    }
-    .logo-mark { font-size: 20px; }
-    .top-nav-header h1 { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
-    .top-nav-tabs {
-      display: flex; overflow-x: auto; gap: 0;
-      scrollbar-width: none;
-    }
-    .top-nav-tabs::-webkit-scrollbar { display: none; }
+    /* ── Sidebar ── */
+    .sidebar { width: 210px; background: var(--sidebar); color:#fff; display:flex; flex-direction:column; flex-shrink:0; }
+    .sidebar-logo { padding:18px 16px 14px; border-bottom:1px solid rgba(255,255,255,.1); }
+    .sidebar-logo .logo-mark { font-size:22px; }
+    .sidebar-logo h1 { font-size:13px; font-weight:700; color:var(--accent-light); line-height:1.4; margin-top:4px; }
+    .sidebar-logo .sub { font-size:10px; color:rgba(255,255,255,.4); margin-top:2px; }
+    .sidebar-nav { flex:1; padding:10px 0; overflow-y:auto; }
     .nav-item {
-      display: flex; align-items: center; gap: 5px; white-space: nowrap;
-      padding: 8px 14px; cursor: pointer; font-size: 12px; font-weight: 500;
-      color: var(--text-muted); transition: all .18s;
-      border-bottom: 2px solid transparent; flex-shrink: 0;
+      display:flex; align-items:center; gap:9px;
+      padding:9px 16px; cursor:pointer;
+      color:rgba(255,255,255,.65); font-size:13px;
+      transition:all .18s; border-left:3px solid transparent;
     }
-    .nav-item:hover { background: rgba(91,127,255,.08); color: var(--text); }
-    .nav-item.active { color: var(--accent); border-bottom-color: var(--accent); background: rgba(91,127,255,.1); }
-    .nav-icon { font-size: 14px; }
+    .nav-item:hover { background:rgba(255,255,255,.07); color:#fff; }
+    .nav-item.active { background:rgba(255,255,255,.11); color:#fff; border-left-color:var(--accent); }
+    .nav-icon { font-size:15px; width:18px; text-align:center; }
     .nav-badge {
-      background: var(--accent); color: #fff;
-      font-size: 10px; font-weight: 700;
-      padding: 1px 5px; border-radius: 10px; min-width: 18px; text-align: center;
+      margin-left:auto; background:var(--accent); color:#fff;
+      font-size:10px; font-weight:700;
+      padding:1px 6px; border-radius:10px; min-width:20px; text-align:center;
     }
-    .top-nav-actions {
-      margin-left: auto; display: flex; align-items: center; gap: 8px; padding-right: 8px;
-    }
+    .sidebar-footer { padding:12px; border-top:1px solid rgba(255,255,255,.1); display:flex; flex-direction:column; gap:6px; }
+    .sidebar-footer .btn { width:100%; font-size:11px; justify-content:center; }
 
     /* ── Main ── */
-    .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
+    .main { flex:1; display:flex; flex-direction:column; overflow:hidden; min-width:0; }
     .topbar {
-      background: var(--bg2); border-bottom: 1px solid var(--border);
-      padding: 8px 16px; display: flex; align-items: center; gap: 10px;
+      background:#fff; border-bottom:1px solid var(--border);
+      padding:10px 20px; display:flex; align-items:center; gap:12px;
     }
-    .page-title { font-size: 14px; font-weight: 700; color: var(--text); white-space: nowrap; }
+    .page-title { font-size:15px; font-weight:700; color:var(--primary); white-space:nowrap; }
     .search-wrap {
-      flex: 1; max-width: 320px;
-      display: flex; align-items: center; gap: 6px;
-      background: var(--bg3); border: 1px solid var(--border);
-      border-radius: 20px; padding: 5px 12px;
+      flex:1; max-width:340px;
+      display:flex; align-items:center; gap:6px;
+      background:var(--bg); border:1px solid var(--border);
+      border-radius:20px; padding:6px 14px;
     }
-    .search-wrap input { border: none; background: transparent; font-size: 12px; outline: none; width: 100%; color: var(--text); }
-    .search-wrap input::placeholder { color: var(--text-muted); }
-    .content { flex: 1; overflow-y: auto; padding: 16px 20px; }
+    .search-wrap input { border:none; background:transparent; font-size:12px; outline:none; width:100%; color:var(--text); }
+    .content { flex:1; overflow-y:auto; padding:18px 20px; }
 
     /* ── Buttons ── */
     .btn {
@@ -101,122 +85,122 @@
       font-size:13px; font-weight:500;
       transition:opacity .15s, filter .15s; font-family:inherit;
     }
-    .btn:hover { filter:brightness(1.12); }
-    .btn:active { filter:brightness(.9); }
+    .btn:hover { filter:brightness(1.08); }
+    .btn:active { filter:brightness(.95); }
     .btn-primary { background:var(--primary); color:#fff; }
     .btn-accent  { background:var(--accent); color:#fff; }
-    .btn-secondary { background:var(--card2); color:var(--text); border:1px solid var(--border); }
+    .btn-secondary { background:#fff; color:var(--text); border:1px solid var(--border); }
     .btn-danger  { background:var(--danger); color:#fff; }
     .btn-sm  { padding:4px 10px; font-size:12px; }
     .btn-xs  { padding:2px 7px; font-size:11px; border-radius:5px; }
 
     /* ── Cards ── */
-    .card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; border:1px solid var(--border); }
-    .card-header { padding:12px 16px; border-bottom:1px solid var(--border); font-size:13px; font-weight:700; color:var(--accent); }
+    .card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; }
+    .card-header { padding:12px 16px; border-bottom:1px solid var(--border); font-size:13px; font-weight:700; color:var(--primary); }
 
     /* ── Stats ── */
     .stats-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:12px; margin-bottom:18px; }
-    .stat-card { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px; border:1px solid var(--border); }
+    .stat-card { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:14px 16px; }
     .stat-label { font-size:11px; color:var(--text-muted); }
     .stat-value { font-size:26px; font-weight:800; margin:2px 0; }
     .stat-sub   { font-size:11px; color:var(--text-muted); }
 
     /* ── Status badges ── */
     .badge { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:10px; }
-    .badge-検討中 { background:rgba(96,165,250,.18); color:#60a5fa; }
-    .badge-申込中 { background:rgba(245,158,11,.18); color:#f59e0b; }
-    .badge-成約   { background:rgba(52,211,153,.18); color:#34d399; }
-    .badge-見送り { background:var(--bg3); color:var(--text-muted); border:1px solid var(--border); }
-    .badge-未提案 { background:var(--bg3); color:var(--text-muted); border:1px solid var(--border); }
-    .badge-type   { background:var(--bg3); color:var(--text-muted); border:1px solid var(--border); }
+    .badge-検討中 { background:#ebf8ff; color:#2b6cb0; }
+    .badge-申込中 { background:#fffaf0; color:#c05621; }
+    .badge-成約   { background:#f0fff4; color:#276749; }
+    .badge-見送り { background:#f7fafc; color:#718096; border:1px solid #e2e8f0; }
+    .badge-未提案 { background:#f7fafc; color:#a0aec0; border:1px solid #e2e8f0; }
+    .badge-type   { background:#edf2f7; color:#4a5568; }
     /* 売買 */
-    .badge-査定中       { background:rgba(139,92,246,.2); color:#8b5cf6; }
-    .badge-媒介契約     { background:rgba(96,165,250,.2); color:#60a5fa; }
-    .badge-販売活動中   { background:rgba(245,158,11,.2); color:#f59e0b; }
+    .badge-査定中       { background:#e9d8fd; color:#553c9a; }
+    .badge-媒介契約     { background:#bee3f8; color:#2c5282; }
+    .badge-販売活動中   { background:#fefcbf; color:#744210; }
+    .badge-見送り       { background:#f7fafc; color:#718096; border:1px solid #e2e8f0; }
     /* 賃貸 */
-    .badge-募集中       { background:rgba(52,211,153,.2); color:#34d399; }
-    .badge-契約済       { background:rgba(52,211,153,.15); color:#6ee7b7; }
-    .badge-入居中       { background:rgba(96,165,250,.2); color:#60a5fa; }
-    .badge-退去予定     { background:rgba(248,113,113,.2); color:#f87171; }
-    .badge-空室         { background:rgba(139,92,246,.15); color:#8b5cf6; }
+    .badge-募集中       { background:#c6f6d5; color:#22543d; }
+    .badge-契約済       { background:#b2f5ea; color:#234e52; }
+    .badge-入居中       { background:#bee3f8; color:#2c5282; }
+    .badge-退去予定     { background:#fed7d7; color:#822727; }
+    .badge-空室         { background:#faf5ff; color:#553c9a; border:1px solid #d6bcfa; }
     /* Category badges */
-    .badge-cat-売買   { background:rgba(91,127,255,.25); color:#5b7fff; }
-    .badge-cat-賃貸   { background:rgba(52,211,153,.2); color:#34d399; }
-    .badge-cat-収益   { background:rgba(245,158,11,.2); color:#f59e0b; }
+    .badge-cat-売買   { background:#2b6cb0; color:#fff; }
+    .badge-cat-賃貸   { background:#276749; color:#fff; }
+    .badge-cat-収益   { background:#744210; color:#fff; }
     /* Market source badges */
-    .badge-src-reins  { background:rgba(91,127,255,.25); color:#5b7fff; }
-    .badge-src-suumo  { background:rgba(248,113,113,.2); color:#f87171; }
-    .badge-src-homes  { background:rgba(52,211,153,.2); color:#34d399; }
-    .badge-src-manual { background:var(--bg3); color:var(--text-muted); }
-    .badge-src-mlit   { background:rgba(245,158,11,.2); color:#f59e0b; }
+    .badge-src-reins  { background:#2c5282; color:#fff; }
+    .badge-src-suumo  { background:#c53030; color:#fff; }
+    .badge-src-homes  { background:#276749; color:#fff; }
+    .badge-src-manual { background:#718096; color:#fff; }
+    .badge-src-mlit   { background:#744210; color:#fff; }
     /* HP public badge */
-    .badge-hp-on  { background:rgba(52,211,153,.2); color:#34d399; }
-    .badge-hp-off { background:var(--bg3); color:var(--text-muted); }
+    .badge-hp-on  { background:#276749; color:#fff; }
+    .badge-hp-off { background:#a0aec0; color:#fff; }
 
     /* ── Property Grid ── */
     .prop-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:14px; }
     .prop-card {
-      background:var(--card); border-radius:var(--radius);
+      background:#fff; border-radius:var(--radius);
       box-shadow:var(--shadow); border:1px solid var(--border);
-      cursor:pointer; transition:transform .18s, box-shadow .18s, border-color .18s; overflow:hidden;
+      cursor:pointer; transition:transform .18s, box-shadow .18s; overflow:hidden;
     }
-    .prop-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); border-color:var(--border2); }
+    .prop-card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
     .prop-card-hd {
-      background:var(--bg3); color:var(--text); padding:10px 12px;
+      background:var(--primary); color:#fff; padding:10px 12px;
       display:flex; align-items:center; justify-content:space-between; gap:6px;
-      border-bottom:1px solid var(--border);
     }
-    .prop-card-hd .name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--accent); }
-    .prop-thumb { height:110px; background:var(--bg3); display:flex; align-items:center; justify-content:center; overflow:hidden; }
+    .prop-card-hd .name { font-size:13px; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .prop-thumb { height:110px; background:#f7fafc; display:flex; align-items:center; justify-content:center; overflow:hidden; }
     .prop-thumb canvas { max-width:100%; max-height:100%; display:block; }
     .prop-thumb .no-pdf { text-align:center; color:var(--text-muted); font-size:11px; line-height:1.8; }
     .prop-body { padding:10px 12px; }
     .prop-location { font-size:11px; color:var(--text-muted); margin-bottom:5px; }
-    .prop-price { font-size:17px; font-weight:800; color:var(--accent); margin-bottom:6px; }
+    .prop-price { font-size:17px; font-weight:800; color:var(--primary); margin-bottom:6px; }
     .prop-specs { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:6px; }
-    .prop-spec-tag { font-size:10px; background:var(--bg3); color:var(--text-muted); padding:2px 6px; border-radius:4px; border:1px solid var(--border); }
+    .prop-spec-tag { font-size:10px; background:var(--bg); color:var(--text-muted); padding:2px 6px; border-radius:4px; }
     .prop-customers { font-size:10px; color:var(--text-muted); }
     .prop-card-ft { padding:7px 12px; border-top:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; }
 
     /* ── Table ── */
-    .tbl-wrap { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); overflow:auto; border:1px solid var(--border); }
+    .tbl-wrap { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); overflow:auto; }
     table { width:100%; border-collapse:collapse; }
-    th { background:var(--bg3); padding:9px 12px; font-size:11px; font-weight:700; color:var(--text-muted); text-align:left; border-bottom:2px solid var(--border); white-space:nowrap; }
-    td { padding:9px 12px; font-size:12px; border-bottom:1px solid var(--border); vertical-align:middle; color:var(--text); }
+    th { background:var(--bg); padding:9px 12px; font-size:11px; font-weight:700; color:var(--text-muted); text-align:left; border-bottom:2px solid var(--border); white-space:nowrap; }
+    td { padding:9px 12px; font-size:12px; border-bottom:1px solid var(--border); vertical-align:middle; }
     tbody tr { cursor:pointer; }
-    tbody tr:hover td { background:var(--bg3); }
+    tbody tr:hover td { background:#f7fbff; }
     tbody tr:last-child td { border-bottom:none; }
 
     /* ── Filters ── */
     .filter-bar { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; align-items:center; }
-    .f-select { font-size:12px; padding:5px 10px; border:1px solid var(--border); border-radius:6px; background:var(--card2); cursor:pointer; outline:none; color:var(--text); }
+    .f-select { font-size:12px; padding:5px 10px; border:1px solid var(--border); border-radius:6px; background:#fff; cursor:pointer; outline:none; color:var(--text); }
     .view-toggle { display:flex; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
-    .view-toggle button { padding:5px 10px; border:none; background:var(--card2); cursor:pointer; font-size:14px; transition:all .15s; color:var(--text-muted); }
+    .view-toggle button { padding:5px 10px; border:none; background:#fff; cursor:pointer; font-size:14px; transition:all .15s; }
     .view-toggle button.active { background:var(--primary); color:#fff; }
 
     /* ── Modal ── */
     .overlay {
-      position:fixed; inset:0; background:rgba(0,0,0,.7);
+      position:fixed; inset:0; background:rgba(0,0,0,.48);
       display:flex; align-items:center; justify-content:center;
       z-index:1000; padding:16px;
     }
-    .modal { background:var(--card); border:1px solid var(--border2); border-radius:12px; box-shadow:0 16px 48px rgba(0,0,0,.5); width:100%; max-width:660px; max-height:92vh; display:flex; flex-direction:column; }
+    .modal { background:#fff; border-radius:12px; box-shadow:0 16px 48px rgba(0,0,0,.22); width:100%; max-width:660px; max-height:92vh; display:flex; flex-direction:column; }
     .modal-xl { max-width:1020px; }
     .modal-hd { padding:14px 20px; border-bottom:1px solid var(--border); display:flex; align-items:flex-start; justify-content:space-between; gap:10px; }
-    .modal-title    { font-size:15px; font-weight:700; color:var(--text); }
+    .modal-title    { font-size:15px; font-weight:700; }
     .modal-subtitle { font-size:11px; color:var(--text-muted); margin-top:2px; }
     .modal-close {
       cursor:pointer; color:var(--text-muted); font-size:20px; line-height:1; flex-shrink:0;
       width:28px; height:28px; display:flex; align-items:center; justify-content:center;
       border-radius:6px; transition:background .15s;
     }
-    .modal-close:hover { background:var(--bg3); }
+    .modal-close:hover { background:var(--bg); }
     .modal-body { overflow-y:auto; padding:18px 20px; flex:1; }
     .modal-ft { padding:12px 20px; border-top:1px solid var(--border); display:flex; justify-content:flex-end; gap:8px; }
 
     /* ── Forms ── */
     .form-sec { margin-bottom:18px; }
-    .form-sec-title { font-size:12px; font-weight:700; color:var(--accent); text-transform:uppercase; letter-spacing:.5px; padding-bottom:6px; margin-bottom:10px; border-bottom:2px solid var(--border2); }
+    .form-sec-title { font-size:12px; font-weight:700; color:var(--primary); text-transform:uppercase; letter-spacing:.5px; padding-bottom:6px; margin-bottom:10px; border-bottom:2px solid var(--accent); }
     .form-row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .form-group { margin-bottom:10px; }
     label { display:block; font-size:11px; font-weight:600; color:var(--text-muted); margin-bottom:4px; }
@@ -225,66 +209,69 @@
     select, textarea {
       width:100%; padding:7px 10px;
       border:1px solid var(--border); border-radius:6px;
-      font-size:13px; color:var(--text); background:var(--bg3);
+      font-size:13px; color:var(--text); background:#fff;
       outline:none; transition:border-color .15s, background .3s; font-family:inherit;
     }
-    input:focus, select:focus, textarea:focus { border-color:var(--primary); }
+    input:focus, select:focus, textarea:focus { border-color:var(--primary-light); }
     textarea { resize:vertical; min-height:76px; }
 
     /* PDF upload */
     .pdf-drop {
-      border:2px dashed var(--border2); border-radius:var(--radius);
+      border:2px dashed var(--border); border-radius:var(--radius);
       padding:18px; text-align:center; cursor:pointer;
       transition:border-color .2s, background .2s;
     }
-    .pdf-drop:hover, .pdf-drop.over { border-color:var(--primary); background:var(--bg3); }
+    .pdf-drop:hover, .pdf-drop.over { border-color:var(--primary); background:#f0f4f8; }
     .pdf-drop-icon { font-size:28px; margin-bottom:6px; }
     .pdf-drop-text { font-size:12px; color:var(--text-muted); }
-    .pdf-drop-sub  { font-size:10px; color:var(--text-muted); margin-top:3px; }
+    .pdf-drop-sub  { font-size:10px; color:#a0aec0; margin-top:3px; }
     .pdf-ready {
       display:flex; align-items:center; gap:10px;
       padding:10px 12px; border-radius:var(--radius);
-      background:rgba(52,211,153,.12); border:1px solid rgba(52,211,153,.3);
+      background:#f0fff4; border:1px solid #9ae6b4;
     }
-    .pdf-ready .pname { font-size:12px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:var(--success); }
+    .pdf-ready .pname { font-size:12px; font-weight:600; flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 
     /* Customer select */
     .cust-select-list { border:1px solid var(--border); border-radius:6px; max-height:140px; overflow-y:auto; }
     .cust-select-item { display:flex; align-items:center; gap:8px; padding:7px 12px; font-size:12px; cursor:pointer; }
-    .cust-select-item:hover { background:var(--bg3); }
+    .cust-select-item:hover { background:var(--bg); }
     .cust-select-item input { margin:0; cursor:pointer; }
 
     /* Customer chips */
     .chip-row { display:flex; flex-wrap:wrap; gap:6px; }
     .chip { display:inline-flex; align-items:center; gap:4px; font-size:11px; padding:3px 9px; border-radius:12px; background:var(--primary); color:#fff; cursor:pointer; }
-    .chip:hover { opacity:.85; }
+    .chip:hover { background:var(--primary-light); }
 
     /* Detail layout */
     .detail-cols  { display:grid; grid-template-columns:1fr 300px; gap:18px; }
     .detail-sec   { margin-bottom:14px; }
     .detail-sec-title { font-size:11px; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:.5px; margin-bottom:8px; }
     .info-grid    { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
-    .info-cell    { background:var(--bg3); padding:8px 10px; border-radius:6px; border:1px solid var(--border); }
+    .info-cell    { background:var(--bg); padding:8px 10px; border-radius:6px; }
     .info-cell .il { font-size:10px; color:var(--text-muted); }
-    .info-cell .iv { font-size:13px; font-weight:500; margin-top:2px; color:var(--text); }
+    .info-cell .iv { font-size:13px; font-weight:500; margin-top:2px; }
 
     /* PDF viewer */
-    .pdf-viewer { background:#1a1a2e; border-radius:var(--radius); overflow:hidden; border:1px solid var(--border); }
-    .pdf-tb { background:#0f0f1e; padding:7px 10px; display:flex; align-items:center; gap:8px; }
+    .pdf-viewer { background:#3a3a3a; border-radius:var(--radius); overflow:hidden; }
+    .pdf-tb { background:#2d2d2d; padding:7px 10px; display:flex; align-items:center; gap:8px; }
     .pdf-tb button { background:rgba(255,255,255,.12); border:none; color:#fff; padding:3px 9px; border-radius:4px; cursor:pointer; font-size:12px; font-family:inherit; }
     .pdf-tb button:hover { background:rgba(255,255,255,.22); }
     .pdf-tb .pinfo { color:rgba(255,255,255,.55); font-size:11px; }
     .pdf-canvas-wrap { overflow-y:auto; max-height:460px; padding:12px; display:flex; flex-direction:column; align-items:center; gap:8px; }
     .pdf-canvas-wrap canvas { max-width:100%; box-shadow:0 4px 12px rgba(0,0,0,.35); }
-    .pdf-no { padding:28px; text-align:center; color:var(--text-muted); font-size:12px; }
+    .pdf-no { padding:28px; text-align:center; color:#888; font-size:12px; }
 
     /* Progress bars */
     .prog-row { display:flex; align-items:center; gap:10px; margin-bottom:9px; }
-    .prog-bar  { flex:1; background:var(--bg3); border-radius:4px; height:5px; overflow:hidden; }
+    .prog-bar  { flex:1; background:var(--bg); border-radius:4px; height:5px; overflow:hidden; }
     .prog-fill { height:5px; border-radius:4px; background:var(--primary); }
 
     /* Toast */
     .toast-wrap { position:fixed; bottom:18px; right:18px; z-index:2000; display:flex; flex-direction:column; gap:7px; }
+    .toast { background:#2d3748; color:#fff; padding:9px 16px; border-radius:8px; font-size:13px; box-shadow:0 4px 12px rgba(0,0,0,.2); animation:toastIn .25s ease; pointer-events:none; }
+    .toast.ok  { background:var(--success); }
+    .toast.err { background:var(--danger); }
     @keyframes toastIn { from { transform:translateX(110%); opacity:0; } to { transform:none; opacity:1; } }
 
     /* Empty */
@@ -294,9 +281,10 @@
     .empty-desc  { font-size:12px; }
 
     /* ══ AI Auto-fill ══ */
+    /* Highlight fields filled by AI */
     .ai-filled {
-      border-color: var(--info) !important;
-      background: rgba(96,165,250,.1) !important;
+      border-color: #4299e1 !important;
+      background: #ebf8ff !important;
     }
 
     /* Spinner */
@@ -307,24 +295,24 @@
     .ai-badge {
       display:inline-flex; align-items:center; gap:3px;
       font-size:10px; padding:2px 7px; border-radius:10px;
-      background:rgba(96,165,250,.2); color:var(--info); font-weight:600; white-space:nowrap; flex-shrink:0;
+      background:#bee3f8; color:#2b6cb0; font-weight:600; white-space:nowrap; flex-shrink:0;
     }
 
     /* AI hint bar shown in property form */
     .ai-hint-bar {
       display:flex; align-items:center; gap:10px;
-      background:rgba(96,165,250,.1); border:1px solid rgba(96,165,250,.3);
-      border-radius:7px; padding:9px 12px; margin-bottom:14px; font-size:12px; color:var(--info);
+      background:#ebf8ff; border:1px solid #bee3f8;
+      border-radius:7px; padding:9px 12px; margin-bottom:14px; font-size:12px; color:#2b6cb0;
     }
     .ai-hint-bar.warn {
-      background:rgba(245,158,11,.12); border-color:rgba(245,158,11,.3); color:var(--warning);
+      background:#fffbeb; border-color:#fef08a; color:#92400e;
     }
 
     /* Settings form */
     .api-key-input { font-family:monospace; letter-spacing:.04em; }
     .settings-note {
       font-size:11px; color:var(--text-muted);
-      background:rgba(245,158,11,.1); border:1px solid rgba(245,158,11,.3);
+      background:#fffbeb; border:1px solid #fef08a;
       padding:10px 12px; border-radius:6px; line-height:1.6;
     }
 
@@ -339,8 +327,8 @@
 
     ::-webkit-scrollbar { width:5px; height:5px; }
     ::-webkit-scrollbar-track { background:transparent; }
-    ::-webkit-scrollbar-thumb { background:var(--border2); border-radius:3px; }
-    ::-webkit-scrollbar-thumb:hover { background:#3a5070; }
+    ::-webkit-scrollbar-thumb { background:#cbd5e0; border-radius:3px; }
+    ::-webkit-scrollbar-thumb:hover { background:#a0aec0; }
 
     .pdf-lightbox {
       position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:9999;
@@ -359,20 +347,20 @@
     /* ── Market Analysis ── */
     .mkt-tabs { display:flex; gap:0; border-bottom:2px solid var(--border); margin-bottom:16px; }
     .mkt-tab  { padding:8px 18px; font-size:13px; font-weight:600; cursor:pointer; color:var(--text-muted); border-bottom:2px solid transparent; margin-bottom:-2px; }
-    .mkt-tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+    .mkt-tab.active { color:var(--primary); border-bottom-color:var(--accent); }
     .mkt-stat-row { display:grid; grid-template-columns:repeat(5,1fr); gap:10px; margin-bottom:16px; }
-    .mkt-stat { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 14px; border:1px solid var(--border); }
+    .mkt-stat { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:12px 14px; }
     .mkt-stat .ms-label { font-size:10px; color:var(--text-muted); margin-bottom:2px; }
-    .mkt-stat .ms-val   { font-size:20px; font-weight:800; color:var(--text); }
+    .mkt-stat .ms-val   { font-size:20px; font-weight:800; }
     .mkt-stat .ms-sub   { font-size:10px; color:var(--text-muted); }
     /* SVG bar chart */
-    .chart-wrap { background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; border:1px solid var(--border); }
-    .chart-title { font-size:12px; font-weight:700; color:var(--accent); margin-bottom:12px; }
+    .chart-wrap { background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); padding:16px; }
+    .chart-title { font-size:12px; font-weight:700; color:var(--primary); margin-bottom:12px; }
     .bar-row { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
     .bar-label { font-size:11px; color:var(--text); width:130px; flex-shrink:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .bar-track { flex:1; background:var(--bg3); border-radius:3px; height:18px; position:relative; overflow:hidden; }
+    .bar-track { flex:1; background:var(--bg); border-radius:3px; height:18px; position:relative; overflow:hidden; }
     .bar-fill  { height:100%; border-radius:3px; display:flex; align-items:center; padding-left:6px; font-size:10px; color:#fff; font-weight:700; transition:width .4s; }
-    .bar-val   { font-size:11px; font-weight:700; width:70px; text-align:right; flex-shrink:0; color:var(--text); }
+    .bar-val   { font-size:11px; font-weight:700; width:70px; text-align:right; flex-shrink:0; }
     /* Price history */
     .ph-row { display:flex; align-items:center; gap:8px; padding:5px 0; border-bottom:1px solid var(--border); font-size:12px; }
     .ph-date { color:var(--text-muted); font-size:11px; width:80px; flex-shrink:0; }
@@ -386,51 +374,51 @@
 
     /* ── Market Map ── */
     #market-map { width:100%; height:500px; border-radius:var(--radius); overflow:hidden; box-shadow:var(--shadow); }
-    .map-legend { display:flex; gap:14px; flex-wrap:wrap; padding:10px 14px; background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); margin-top:10px; font-size:12px; border:1px solid var(--border); }
+    .map-legend { display:flex; gap:14px; flex-wrap:wrap; padding:10px 14px; background:#fff; border-radius:var(--radius); box-shadow:var(--shadow); margin-top:10px; font-size:12px; }
     .map-leg-item { display:flex; align-items:center; gap:5px; }
     .map-leg-dot { width:12px; height:12px; border-radius:50%; flex-shrink:0; }
     .geocode-status { font-size:11px; color:var(--text-muted); padding:4px 0; }
 
     /* ── Inquiry Tracking ── */
     .inq-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(130px,1fr)); gap:8px; }
-    .inq-cell { background:var(--card2); border:1px solid var(--border); border-radius:6px; padding:8px 10px; }
+    .inq-cell { background:#fff; border:1px solid var(--border); border-radius:6px; padding:8px 10px; }
     .inq-cell .inq-label { font-size:10px; color:var(--text-muted); margin-bottom:4px; font-weight:600; }
     .inq-cell input { width:100%; border:1px solid var(--border); border-radius:4px; padding:3px 6px; font-size:13px; font-weight:700; color:var(--primary); text-align:center; outline:none; }
     .inq-cell .inq-sub { font-size:10px; color:var(--text-muted); text-align:center; margin-top:2px; }
 
     /* ── Seller Page Button ── */
-    .seller-btn { background:linear-gradient(135deg,var(--primary),var(--purple)); color:#fff; }
+    .seller-btn { background:linear-gradient(135deg,#1a3a5c,#2c5282); color:#fff; }
 
     /* ── Obi Tool ── */
     .obi-steps-row{display:flex;gap:10px;margin-bottom:18px;align-items:center;flex-wrap:wrap}
-    .obi-pill{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:600;background:var(--card2);border:1.5px solid var(--border);color:var(--text-muted);transition:all .2s}
-    .obi-pill.active{background:rgba(96,165,250,.15);border-color:var(--info);color:var(--info)}
-    .obi-pill.done{background:rgba(52,211,153,.12);border-color:rgba(52,211,153,.4);color:#34d399}
+    .obi-pill{display:flex;align-items:center;gap:5px;padding:5px 13px;border-radius:999px;font-size:11px;font-weight:600;background:white;border:1.5px solid var(--border);color:var(--text-muted);transition:all .2s}
+    .obi-pill.active{background:#ebf8ff;border-color:var(--info);color:var(--info)}
+    .obi-pill.done{background:#f0fff4;border-color:#68d391;color:#276749}
     .obi-n{width:18px;height:18px;border-radius:50%;background:var(--border);color:var(--text-muted);display:flex;align-items:center;justify-content:center;font-size:10px}
     .obi-pill.active .obi-n{background:var(--info);color:white}
-    .obi-pill.done .obi-n{background:#34d399;color:#0d1520}
-    .obi-drop{border:2px dashed var(--border2);border-radius:10px;padding:24px 14px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg3);min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
-    .obi-drop:hover,.obi-drop.over{border-color:var(--info);background:rgba(96,165,250,.08)}
+    .obi-pill.done .obi-n{background:#68d391;color:white}
+    .obi-drop{border:2px dashed #bee3f8;border-radius:10px;padding:24px 14px;text-align:center;cursor:pointer;transition:all .2s;background:#ebf8ff;min-height:110px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+    .obi-drop:hover,.obi-drop.over{border-color:var(--info);background:#dbeafe}
     .obi-drop p{font-size:13px;color:var(--text);font-weight:500}
     .obi-drop small{font-size:11px;color:var(--text-muted)}
-    .obi-navbtn{padding:4px 12px;border:1.5px solid var(--border);border-radius:6px;background:var(--card2);cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;transition:all .15s;white-space:nowrap;color:var(--text)}
-    .obi-navbtn:hover:not(:disabled){border-color:var(--info);color:var(--info);background:rgba(96,165,250,.1)}
+    .obi-navbtn{padding:4px 12px;border:1.5px solid var(--border);border-radius:6px;background:white;cursor:pointer;font-size:12px;font-weight:600;font-family:inherit;transition:all .15s;white-space:nowrap}
+    .obi-navbtn:hover:not(:disabled){border-color:var(--info);color:var(--info);background:#ebf8ff}
     .obi-navbtn:disabled{opacity:.35;cursor:not-allowed}
     .obi-dot{min-width:20px;height:20px;padding:0 3px;border-radius:10px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s;border:2px solid transparent}
-    .obi-dot-p{background:var(--bg3);color:var(--text-muted);border-color:var(--border)}
-    .obi-dot-h{background:rgba(52,211,153,.15);color:#34d399;border-color:rgba(52,211,153,.4)}
-    .obi-dot-m{background:rgba(245,158,11,.15);color:#f59e0b;border-color:rgba(245,158,11,.4)}
-    .obi-dot-l{background:rgba(248,113,113,.15);color:#f87171;border-color:rgba(248,113,113,.4)}
-    .obi-dot-u{background:rgba(96,165,250,.15);color:var(--info);border-color:rgba(96,165,250,.4)}
-    .obi-dot-cur{border-color:var(--info) !important;box-shadow:0 0 0 2px rgba(96,165,250,.3);transform:scale(1.12)}
-    .obi-sb{flex:1;padding:6px;border:none;background:var(--card2);font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s;color:var(--text)}
+    .obi-dot-p{background:#f0f4f8;color:var(--text-muted);border-color:var(--border)}
+    .obi-dot-h{background:#f0fff4;color:#276749;border-color:#9ae6b4}
+    .obi-dot-m{background:#fffbeb;color:#744210;border-color:#fcd34d}
+    .obi-dot-l{background:#fff5f5;color:#c53030;border-color:#fc8181}
+    .obi-dot-u{background:#ebf8ff;color:var(--info);border-color:#90cdf4}
+    .obi-dot-cur{border-color:var(--info) !important;box-shadow:0 0 0 2px rgba(49,130,206,.3);transform:scale(1.12)}
+    .obi-sb{flex:1;padding:6px;border:none;background:white;font-size:11px;cursor:pointer;font-family:inherit;transition:all .15s}
     .obi-sb.on{background:var(--primary);color:white;font-weight:700}
     .obi-pi{display:flex;align-items:center;gap:7px;padding:6px 9px;border-radius:6px;font-size:12px;cursor:pointer;transition:background .15s;border:1.5px solid transparent}
-    .obi-pi:hover{background:var(--bg3)}
-    .obi-pi.sel{background:rgba(96,165,250,.12);border-color:rgba(96,165,250,.3)}
+    .obi-pi:hover{background:var(--bg)}
+    .obi-pi.sel{background:#ebf8ff;border-color:#bee3f8}
     .obi-ri{font-size:12px;padding:4px 9px;border-radius:5px;display:flex;align-items:center;gap:5px}
-    .obi-ri.obi-ok{background:rgba(52,211,153,.15);color:#34d399}
-    .obi-ri.obi-ng{background:rgba(248,113,113,.15);color:#f87171}
+    .obi-ri.obi-ok{background:#f0fff4;color:#276749}
+    .obi-ri.obi-ng{background:#fff5f5;color:#c53030}
 
     /* ── Obi free-position boxes & rotation (v2) ── */
     .obi-box{position:absolute;box-sizing:border-box;cursor:move;touch-action:none;z-index:15}
@@ -447,83 +435,76 @@
     .obi-handle.tr{right:-8px;top:-8px;cursor:nesw-resize}
     .obi-handle.bl{left:-8px;bottom:-8px;cursor:nesw-resize}
     .obi-handle.br{right:-8px;bottom:-8px;cursor:nwse-resize}
-    .obi-rot-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:8px}
-    .obi-rotbtn{width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--border);border-radius:7px;background:var(--card2);cursor:pointer;font-size:16px;transition:all .15s;color:var(--text)}
-    .obi-rotbtn:hover{border-color:var(--info);background:rgba(96,165,250,.1)}
+    .obi-rot-row{display:flex;align-items:center;gap:8px;margin-bottom:12px;padding:9px 11px;background:var(--bg);border:1px solid var(--border);border-radius:8px}
+    .obi-rotbtn{width:34px;height:34px;flex-shrink:0;border:1.5px solid var(--border);border-radius:7px;background:white;cursor:pointer;font-size:16px;transition:all .15s}
+    .obi-rotbtn:hover{border-color:var(--info);background:#ebf8ff}
     .obi-rot-mid{flex:1;text-align:center}
     .obi-rot-deg{font-size:14px;font-weight:800;color:var(--info)}
     .obi-rot-sub{font-size:9px;color:var(--text-muted)}
     .obi-hint{font-size:10.5px;color:var(--text-muted);margin-bottom:12px;line-height:1.5;display:flex;gap:5px}
 
     /* ── 案内キット ── */
-    .kit-prop-card{border:1.5px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg3)}
+    .kit-prop-card{border:1.5px solid var(--border);border-radius:10px;padding:14px;margin-bottom:12px;background:var(--bg)}
     .kit-prop-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}
-    .kit-doc-item{display:flex;align-items:center;gap:8px;padding:7px 9px;background:var(--card2);border:1px solid var(--border);border-radius:7px;font-size:12px;margin-bottom:6px;color:var(--text)}
+    .kit-doc-item{display:flex;align-items:center;gap:8px;padding:7px 9px;background:white;border:1px solid var(--border);border-radius:7px;font-size:12px;margin-bottom:6px}
     .kit-doc-item .dn{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .kit-doc-item select{font-size:11px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-family:inherit;flex-shrink:0;background:var(--bg3);color:var(--text)}
-    .kit-drop{border:2px dashed var(--border2);border-radius:8px;padding:12px 10px;text-align:center;cursor:pointer;transition:all .2s;background:var(--bg3);font-size:11.5px;color:var(--text)}
-    .kit-drop:hover,.kit-drop.over{border-color:var(--info);background:rgba(96,165,250,.08)}
-
-    /* ── Toast ── */
-    .toast { background:var(--card2); color:var(--text); border:1px solid var(--border2); padding:9px 16px; border-radius:8px; font-size:13px; box-shadow:0 4px 12px rgba(0,0,0,.4); animation:toastIn .25s ease; pointer-events:none; }
-    .toast.ok  { background:rgba(52,211,153,.2); color:#34d399; border-color:rgba(52,211,153,.4); }
-    .toast.err { background:rgba(248,113,113,.2); color:#f87171; border-color:rgba(248,113,113,.4); }
-
-    /* ── New section cards ── */
-    .flow-row { display:flex; align-items:center; gap:0; overflow-x:auto; padding:16px; background:var(--bg3); border-radius:var(--radius); border:1px solid var(--border); margin-bottom:18px; scrollbar-width:none; }
-    .flow-row::-webkit-scrollbar { display:none; }
-    .flow-step { display:flex; flex-direction:column; align-items:center; gap:5px; flex-shrink:0; min-width:90px; }
-    .flow-step .fs-icon { width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:16px; }
-    .flow-step .fs-label { font-size:10px; font-weight:600; text-align:center; color:var(--text-muted); }
-    .flow-step.active .fs-icon { background:rgba(91,127,255,.25); border:2px solid var(--accent); }
-    .flow-step.active .fs-label { color:var(--accent); }
-    .flow-arrow { color:var(--border2); font-size:20px; padding:0 4px; flex-shrink:0; }
-    .section-card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px 16px; margin-bottom:12px; }
-    .section-card:hover { border-color:var(--border2); }
-    .section-card-hd { display:flex; align-items:center; justify-content:space-between; margin-bottom:8px; }
-    .section-card-title { font-size:13px; font-weight:700; color:var(--text); }
-    .section-card-sub { font-size:11px; color:var(--text-muted); margin-top:2px; }
+    .kit-doc-item select{font-size:11px;padding:4px 6px;border:1.5px solid var(--border);border-radius:5px;font-family:inherit;flex-shrink:0;background:white}
+    .kit-drop{border:2px dashed #bee3f8;border-radius:8px;padding:12px 10px;text-align:center;cursor:pointer;transition:all .2s;background:#ebf8ff;font-size:11.5px;color:var(--text)}
+    .kit-drop:hover,.kit-drop.over{border-color:var(--info);background:#dbeafe}
   </style>
 </head>
 <body>
 
-<!-- ═══════════════ TOP NAV ═══════════════ -->
-<div class="top-nav">
-  <div class="top-nav-header">
+<!-- ═══════════════ SIDEBAR ═══════════════ -->
+<div class="sidebar">
+  <div class="sidebar-logo">
     <div class="logo-mark">🏠</div>
-    <h1>不動産スタジオ</h1>
-    <div class="top-nav-actions">
-      <button class="btn btn-accent btn-sm" onclick="showSettings()">✨ AI設定</button>
-      <button class="btn btn-secondary btn-sm" onclick="exportAll()">💾</button>
-      <button class="btn btn-secondary btn-sm" onclick="importAll()">📥</button>
-      <button class="btn btn-secondary btn-sm" onclick="showSBSettings()" style="position:relative">
-        ☁<span id="sb-dot" style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#555;margin-left:3px;vertical-align:middle"></span>
-      </button>
+    <h1>不動産物件<br>管理システム</h1>
+    <div class="sub">Property Manager</div>
+  </div>
+  <nav class="sidebar-nav">
+    <div class="nav-item active" data-view="props"  onclick="nav('props')">
+      <span class="nav-icon">🏢</span><span>物件一覧</span>
+      <span class="nav-badge" id="nb-props">0</span>
     </div>
+    <div class="nav-item" data-view="custs"  onclick="nav('custs')">
+      <span class="nav-icon">👥</span><span>顧客管理</span>
+      <span class="nav-badge" id="nb-custs">0</span>
+    </div>
+    <div class="nav-item" data-view="agents" onclick="nav('agents')">
+      <span class="nav-icon">🏪</span><span>業者管理</span>
+      <span class="nav-badge" id="nb-agents">0</span>
+    </div>
+    <div class="nav-item" data-view="market" onclick="nav('market')">
+      <span class="nav-icon">📈</span><span>市場データ</span>
+      <span class="nav-badge" id="nb-market">0</span>
+    </div>
+    <div class="nav-item" data-view="dash"   onclick="nav('dash')">
+      <span class="nav-icon">📊</span><span>ダッシュボード</span>
+    </div>
+    <div class="nav-item" data-view="ledger" onclick="nav('ledger')">
+      <span class="nav-icon">📒</span><span>取引台帳</span>
+      <span class="nav-badge" id="nb-ledger">0</span>
+    </div>
+    <div class="nav-item" data-view="obi" onclick="nav('obi')">
+      <span class="nav-icon">🏷️</span><span>帯替えツール</span>
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn btn-accent btn-sm"     onclick="showSettings()">✨ AI自動入力設定</button>
+    <button class="btn btn-secondary btn-sm"  onclick="exportAll()">💾 データ書き出し</button>
+    <button class="btn btn-secondary btn-sm"  onclick="importAll()">📥 データ読み込み</button>
+    <button class="btn btn-secondary btn-sm" onclick="showSBSettings()" style="position:relative">
+      ☁ クラウド同期 <span id="sb-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#555;margin-left:3px;vertical-align:middle" title="未接続"></span>
+    </button>
     <input type="file" id="imp-file" accept=".json" style="display:none" onchange="onImport(event)">
   </div>
-  <nav class="top-nav-tabs">
-    <div class="nav-item active" data-view="dash"    onclick="nav('dash')">   <span class="nav-icon">📊</span>ダッシュボード</div>
-    <div class="nav-item" data-view="hibiki"  onclick="nav('hibiki')"> <span class="nav-icon">📞</span>反響・追客<span class="nav-badge" id="nb-hibiki">0</span></div>
-    <div class="nav-item" data-view="props"   onclick="nav('props')">  <span class="nav-icon">🏢</span>物件一覧<span class="nav-badge" id="nb-props">0</span></div>
-    <div class="nav-item" data-view="chosa"   onclick="nav('chosa')">  <span class="nav-icon">🔍</span>物件調査</div>
-    <div class="nav-item" data-view="custs"   onclick="nav('custs')">  <span class="nav-icon">👥</span>顧客管理<span class="nav-badge" id="nb-custs">0</span></div>
-    <div class="nav-item" data-view="baikai"  onclick="nav('baikai')"> <span class="nav-icon">📝</span>媒介契約<span class="nav-badge" id="nb-baikai">0</span></div>
-    <div class="nav-item" data-view="annai"   onclick="nav('annai')">  <span class="nav-icon">🚗</span>案内・申込</div>
-    <div class="nav-item" data-view="contract" onclick="nav('contract')"><span class="nav-icon">📋</span>契約書・重説</div>
-    <div class="nav-item" data-view="ledger"  onclick="nav('ledger')"> <span class="nav-icon">📒</span>取引台帳<span class="nav-badge" id="nb-ledger">0</span></div>
-    <div class="nav-item" data-view="kosin"   onclick="nav('kosin')">  <span class="nav-icon">🔄</span>賃貸の更新</div>
-    <div class="nav-item" data-view="sim"     onclick="nav('sim')">    <span class="nav-icon">💹</span>収支シミュレーション</div>
-    <div class="nav-item" data-view="agents"  onclick="nav('agents')"> <span class="nav-icon">🏪</span>業者管理<span class="nav-badge" id="nb-agents">0</span></div>
-    <div class="nav-item" data-view="market"  onclick="nav('market')"> <span class="nav-icon">📈</span>市場データ<span class="nav-badge" id="nb-market">0</span></div>
-    <div class="nav-item" data-view="obi"     onclick="nav('obi')">    <span class="nav-icon">🏷️</span>帯替えツール</div>
-  </nav>
 </div>
 
 <!-- ════════════════ MAIN ════════════════ -->
 <div class="main">
   <div class="topbar">
-    <div class="page-title" id="pg-title">ダッシュボード</div>
+    <div class="page-title" id="pg-title">物件一覧</div>
     <div class="search-wrap">
       <span style="font-size:13px;color:var(--text-muted)">🔍</span>
       <input type="text" id="srch" placeholder="物件名・所在地・業者名…" oninput="onSearch()">
@@ -545,7 +526,7 @@
         <div class="obi-pill" id="o-pill4"><div class="obi-n">4</div>一括処理</div>
       </div>
 
-      <div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:8px;padding:9px 13px;font-size:12px;color:var(--warning);margin-bottom:16px;display:flex;gap:7px">
+      <div style="background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:9px 13px;font-size:12px;color:#744210;margin-bottom:16px;display:flex;gap:7px">
         💡 <span>全処理はブラウザ内のみ完結。PDFや画像は外部送信されません。</span>
       </div>
 
@@ -593,7 +574,7 @@
           各ページを自動検出します（上下どちらの帯かも自動判定）。<strong>赤枠＝白塗りする範囲／青枠＝新しい帯の配置</strong>です。ページごとに向き・位置・サイズを自由に調整できます。
         </p>
 
-        <div id="o-lcAlert" style="display:none;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:8px;padding:9px 13px;font-size:12px;color:var(--danger);margin-bottom:10px;align-items:center;gap:8px">
+        <div id="o-lcAlert" style="display:none;background:#fff5f5;border:1px solid #fc8181;border-radius:8px;padding:9px 13px;font-size:12px;color:#c53030;margin-bottom:10px;align-items:center;gap:8px">
           ⚠️ <span id="o-lcMsg"></span>
         </div>
 
@@ -1161,14 +1142,10 @@ function loadData() {
       if (!d.transactions) d.transactions = [];
       if (!d.tasks)        d.tasks        = [];
       if (!d.checklists)   d.checklists   = {};
-      if (!d.inquiries)    d.inquiries    = [];
-      if (!d.mediations)   d.mediations   = [];
-      if (!d.showings)     d.showings     = [];
-      if (!d.renewals)     d.renewals     = [];
       return d;
     }
   } catch(_) {}
-  return { properties: [], customers: [], agents: [], marketData: [], transactions: [], tasks: [], checklists: {}, inquiries: [], mediations: [], showings: [], renewals: [] };
+  return { properties: [], customers: [], agents: [], marketData: [], transactions: [], tasks: [], checklists: {} };
 }
 function save() { localStorage.setItem(LS, JSON.stringify(D)); refreshBadges(); if (sbClient) sbPush(); }
 
@@ -1184,7 +1161,7 @@ function saveCfg(cfg) { localStorage.setItem(LS_CFG, JSON.stringify(cfg)); }
    State
 ══════════════════════════════════════════════ */
 let D     = loadData();
-let view  = 'dash', q = '', vmode = 'grid';
+let view  = 'props', q = '', vmode = 'grid';
 let pf    = { status: '', custId: '', agentId: '', type: '', city: '', category: '' };
 let _pdf  = null;
 let _pendingFile = null;
@@ -1206,14 +1183,13 @@ function formatPrice(v) {
   return `${n.toLocaleString()}万円`;
 }
 function refreshBadges() {
-  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
-  set('nb-props',   D.properties.length);
-  set('nb-custs',   D.customers.length);
-  set('nb-agents',  D.agents.length);
-  set('nb-market',  (D.marketData||[]).length);
-  set('nb-ledger',  (D.transactions||[]).length);
-  set('nb-hibiki',  (D.inquiries||[]).length);
-  set('nb-baikai',  (D.mediations||[]).length);
+  document.getElementById('nb-props').textContent  = D.properties.length;
+  document.getElementById('nb-custs').textContent  = D.customers.length;
+  document.getElementById('nb-agents').textContent = D.agents.length;
+  const nb = document.getElementById('nb-market');
+  if (nb) nb.textContent = (D.marketData||[]).length;
+  const nbl = document.getElementById('nb-ledger');
+  if (nbl) nbl.textContent = (D.transactions||[]).length;
 }
 
 /* ══════════════════════════════════════════════
@@ -1249,12 +1225,7 @@ let dashMonthOffset = 0; // 月別グラフ：0=現在, 6=半年前, 12=1年前�
 function nav(v) {
   view = v;
   document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.view === v));
-  const titles = {
-    dash:'ダッシュボード', hibiki:'反響・追客', props:'物件一覧', chosa:'物件調査',
-    custs:'顧客管理', baikai:'媒介契約', annai:'案内・申込', contract:'契約書・重説',
-    ledger:'取引台帳・決済', kosin:'賃貸の更新', sim:'収支シミュレーション',
-    agents:'業者管理', market:'市場データ', obi:'帯替えツール'
-  };
+  const titles = { props:'物件一覧', custs:'顧客管理', agents:'業者管理', market:'市場データ', dash:'ダッシュボード', ledger:'取引台帳', obi:'帯替えツール' };
   document.getElementById('pg-title').textContent = titles[v] || v;
 
   // Toggle obi panel vs normal content
@@ -1262,8 +1233,6 @@ function nav(v) {
   const cnt = document.getElementById('cnt');
   const addBtn = document.getElementById('add-btn');
   const srchWrap = document.querySelector('.search-wrap');
-  const noSearchViews = ['dash','chosa','annai','contract','kosin','sim','obi'];
-  const noAddViews = ['dash','chosa','annai','contract','kosin','sim','obi','hibiki','baikai'];
 
   if (v === 'obi') {
     cnt.style.display = 'none';
@@ -1273,17 +1242,17 @@ function nav(v) {
   } else {
     cnt.style.display = '';
     obiWrap.style.display = 'none';
-    if (addBtn) addBtn.style.display = noAddViews.includes(v) ? 'none' : '';
-    if (srchWrap) srchWrap.style.display = noSearchViews.includes(v) ? 'none' : '';
+    if (addBtn) addBtn.style.display = '';
+    if (srchWrap) srchWrap.style.display = '';
     document.getElementById('srch').value = ''; q = '';
-    const addLabels = { market:'＋ 物件を登録', ledger:'＋ 新規入力', custs:'＋ 顧客追加', agents:'＋ 業者追加' };
+    const addLabels = { market:'＋ 物件を登録', ledger:'＋ 新規入力' };
     if (addBtn) addBtn.textContent = addLabels[v] || '＋ 新規登録';
     render();
   }
 }
 function onSearch() { q = document.getElementById('srch').value.toLowerCase(); render(); }
 function onAdd()    { const m = { props:'showPropModal', custs:'showCustModal', agents:'showAgentModal', dash:'showPropModal', market:'showMarketEntry', ledger:'showLedgerModal' }; window[m[view]]?.(); }
-function render()   { const m = { props:renderProps, custs:renderCusts, agents:renderAgents, dash:renderDash, market:renderMarket, ledger:renderLedger, hibiki:renderHibiki, chosa:renderChosa, baikai:renderBaikai, annai:renderAnnai, contract:renderContract, kosin:renderKosin, sim:renderSim }; m[view]?.(); }
+function render()   { const m = { props:renderProps, custs:renderCusts, agents:renderAgents, dash:renderDash, market:renderMarket, ledger:renderLedger }; m[view]?.(); }
 
 /* ══════════════════════════════════════════════
    SETTINGS MODAL
@@ -3400,7 +3369,7 @@ function renderMarket() {
     </div>
 
     <!-- ── 種別フィルター（タブ共通） ── -->
-    <div style="display:flex;gap:6px;align-items:center;margin-bottom:14px;flex-wrap:wrap;background:var(--card2);border-radius:var(--radius);box-shadow:var(--shadow);padding:9px 12px;border:1px solid var(--border)">
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:14px;flex-wrap:wrap;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:9px 12px">
       <span style="font-size:11px;color:var(--text-muted);font-weight:700;white-space:nowrap;margin-right:2px">種別：</span>
       ${TYPE_BTNS.map(({key, label, icon}) => {
         const cnt = key ? MD.filter(m => normalizeType(m.type) === key).length : MD.length;
@@ -3620,7 +3589,7 @@ function renderMarketAnalysis(MD) {
 
   return `
     <!-- ── フィルターバー ── -->
-    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;background:var(--card2);border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 14px;border:1px solid var(--border)">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap;background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:10px 14px">
       <span style="font-size:12px;font-weight:700;color:var(--primary);white-space:nowrap">📍 市区町村</span>
       <select onchange="mktCity=this.value;renderMarket()" style="font-size:13px;padding:5px 10px;border:1px solid var(--border);border-radius:6px;min-width:160px">
         <option value="">全体（${MD.length}件）</option>
@@ -3643,7 +3612,7 @@ function renderMarketAnalysis(MD) {
     </div>
 
     <!-- ── 地区/市区町村別 棒グラフ (メイン) ── -->
-    <div style="background:var(--card2);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px;border:1px solid var(--border)">
+    <div style="background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px">
       <div style="font-size:13px;font-weight:700;color:var(--primary);margin-bottom:14px">📊 ${detailLabel}</div>
       <div style="overflow-x:auto">
         <table style="width:100%;border-collapse:collapse;font-size:12px;min-width:600px">
@@ -4934,52 +4903,21 @@ function renderDash() {
     return due <= sevenDays;
   }).sort((a,b)=>new Date(a.dueDate).getTime()-new Date(b.dueDate).getTime()).slice(0,8);
 
-  // 業務フロー各ステップのカウント
-  const flowCounts = {
-    hibiki: (D.inquiries||[]).length,
-    props: P.length,
-    baikai: (D.mediations||[]).filter(m=>m.active).length,
-    annai: (D.showings||[]).length,
-    contract: 0,
-    ledger: TX.length,
-    kosin: (D.renewals||[]).filter(r=>!r.done).length,
-  };
-
   document.getElementById('cnt').innerHTML = `
-    <!-- FLOW チャート -->
-    <div class="flow-row" style="margin-bottom:16px">
-      ${[
-        {v:'hibiki',icon:'📞',label:'反響・追客',cnt:flowCounts.hibiki},
-        {v:'props',icon:'🏢',label:'物件調査',cnt:flowCounts.props},
-        {v:'baikai',icon:'📝',label:'媒介契約',cnt:flowCounts.baikai},
-        {v:'annai',icon:'🚗',label:'案内・申込',cnt:flowCounts.annai},
-        {v:'contract',icon:'📋',label:'契約・重説',cnt:0},
-        {v:'ledger',icon:'💰',label:'決済・報酬',cnt:flowCounts.ledger},
-        {v:'kosin',icon:'🔄',label:'賃貸の更新',cnt:flowCounts.kosin},
-      ].map((s,i,arr)=>`
-        <div class="flow-step ${view===s.v?'active':''}" style="cursor:pointer" onclick="nav('${s.v}')">
-          <div class="fs-icon" style="background:${s.cnt>0?'rgba(91,127,255,.2)':'var(--bg3)'};border:2px solid ${s.cnt>0?'var(--accent)':'var(--border)'}">
-            <span>${s.icon}</span>
-          </div>
-          <div class="fs-label">${s.label}</div>
-          ${s.cnt>0?`<div style="font-size:10px;font-weight:700;color:var(--accent)">${s.cnt}件</div>`:'<div style="font-size:10px;color:transparent">0</div>'}
-        </div>
-        ${i<arr.length-1?'<div class="flow-arrow">→</div>':''}`).join('')}
-    </div>
     <div class="stats-row">
       <div class="stat-card">
         <div class="stat-label">総物件数</div>
-        <div class="stat-value" style="color:var(--accent)">${P.length}</div>
+        <div class="stat-value" style="color:var(--primary)">${P.length}</div>
         <div class="stat-sub">売買${catCnt('売買')} / 賃貸${catCnt('賃貸')} / 収益${catCnt('収益')}</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">反響数</div>
-        <div class="stat-value" style="color:var(--info)">${(D.inquiries||[]).length}</div>
+        <div class="stat-label">販売活動中</div>
+        <div class="stat-value" style="color:#c05621">${P.filter(p=>['販売活動中','募集中','売却検討'].includes(p.status)).length}</div>
         <div class="stat-sub">件</div>
       </div>
       <div class="stat-card">
         <div class="stat-label">申込中</div>
-        <div class="stat-value" style="color:var(--warning)">${cnt('申込中')}</div>
+        <div class="stat-value" style="color:#744210">${cnt('申込中')}</div>
         <div class="stat-sub">件</div>
       </div>
       <div class="stat-card">
@@ -6639,513 +6577,6 @@ function kitTriggerDl(url, name){
   setTimeout(()=>{ document.body.removeChild(a); URL.revokeObjectURL(url); }, 500);
 }
 
-
-/* ══════════════════════════════════════════════
-   renderHibiki — 反響・追客
-══════════════════════════════════════════════ */
-function renderHibiki() {
-  const INQ = D.inquiries || [];
-  const filtered = INQ.filter(i => !q || [i.name,i.tel,i.source,i.memo].some(v=>(v||'').toLowerCase().includes(q)));
-  const statusColors = { '初回対応待ち':'var(--warning)','追客中':'var(--info)','案内設定済':'var(--purple)','申込':'var(--success)','見送り':'var(--text-muted)' };
-  document.getElementById('cnt').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div style="font-size:13px;color:var(--text-muted)">反響 ${INQ.length}件</div>
-      <button class="btn btn-accent btn-sm" onclick="showHibikiModal()">＋ 反響追加</button>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr>
-          <th>反響日</th><th>氏名</th><th>反響元</th><th>希望条件</th><th>電話</th><th>ステータス</th><th>メモ</th><th></th>
-        </tr></thead>
-        <tbody>
-          ${filtered.length ? filtered.map(i=>`
-            <tr onclick="showHibikiDetail('${i.id}')">
-              <td>${esc(i.date||'')}</td>
-              <td style="font-weight:600;color:var(--text)">${esc(i.name||'')}</td>
-              <td><span class="badge badge-type">${esc(i.source||'')}</span></td>
-              <td style="font-size:11px">${esc(i.wish||'')}</td>
-              <td style="font-size:12px">${esc(i.tel||'')}</td>
-              <td><span style="display:inline-block;padding:2px 8px;border-radius:10px;font-size:11px;font-weight:600;background:${statusColors[i.status]||'var(--border)'};color:#fff">${esc(i.status||'初回対応待ち')}</span></td>
-              <td style="font-size:11px;color:var(--text-muted);max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(i.memo||'')}</td>
-              <td onclick="event.stopPropagation()">
-                <button class="btn btn-xs btn-secondary" onclick="delHibiki('${i.id}')">削除</button>
-              </td>
-            </tr>`).join('') : `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted)">反響がありません。＋ 反響追加 から入力してください。</td></tr>`}
-        </tbody>
-      </table>
-    </div>`;
-}
-function showHibikiModal(id) {
-  const item = id ? (D.inquiries||[]).find(i=>i.id===id) : null;
-  showModal(`<div class="modal"><div class="modal-hd"><div class="modal-title">📞 ${item?'反響を編集':'反響を追加'}</div><span class="modal-close" onclick="closeModal()">✕</span></div>
-    <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group"><label>反響日</label><input type="text" id="hib-date" value="${esc(item?.date||new Date().toISOString().slice(0,10))}" placeholder="YYYY-MM-DD"></div>
-        <div class="form-group"><label>反響元</label><select id="hib-src"><option>ネット(SUUMO)</option><option>ネット(HOME'S)</option><option>ネット(at home)</option><option>看板</option><option>紹介</option><option>チラシ</option><option>その他</option></select></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>氏名 <span class="req">*</span></label><input type="text" id="hib-name" value="${esc(item?.name||'')}" placeholder="田中 太郎"></div>
-        <div class="form-group"><label>電話番号</label><input type="text" id="hib-tel" value="${esc(item?.tel||'')}" placeholder="090-0000-0000"></div>
-      </div>
-      <div class="form-group"><label>希望条件</label><input type="text" id="hib-wish" value="${esc(item?.wish||'')}" placeholder="横浜市内 3LDK 予算3000万以内"></div>
-      <div class="form-group"><label>ステータス</label><select id="hib-status">
-        ${['初回対応待ち','追客中','案内設定済','申込','見送り'].map(s=>`<option ${(item?.status||'初回対応待ち')===s?'selected':''}>${s}</option>`).join('')}
-      </select></div>
-      <div class="form-group"><label>メモ</label><textarea id="hib-memo" rows="3">${esc(item?.memo||'')}</textarea></div>
-    </div>
-    <div class="modal-ft">
-      <button class="btn btn-secondary" onclick="closeModal()">キャンセル</button>
-      <button class="btn btn-accent" onclick="saveHibiki('${id||''}')">保存</button>
-    </div></div>`);
-  if (item) document.getElementById('hib-src').value = item.source||'';
-}
-function saveHibiki(id) {
-  const name = document.getElementById('hib-name').value.trim();
-  if (!name) { toast('氏名は必須です','err'); return; }
-  const item = {
-    id: id||uid(), name, date: document.getElementById('hib-date').value,
-    source: document.getElementById('hib-src').value,
-    tel: document.getElementById('hib-tel').value,
-    wish: document.getElementById('hib-wish').value,
-    status: document.getElementById('hib-status').value,
-    memo: document.getElementById('hib-memo').value,
-    ts: Date.now()
-  };
-  if (!D.inquiries) D.inquiries=[];
-  const idx = D.inquiries.findIndex(i=>i.id===id);
-  if (idx>=0) D.inquiries[idx]=item; else D.inquiries.unshift(item);
-  save(); closeModal(); render(); toast('保存しました','ok');
-}
-function showHibikiDetail(id) { showHibikiModal(id); }
-function delHibiki(id) {
-  if (!confirm('この反響を削除しますか？')) return;
-  D.inquiries=(D.inquiries||[]).filter(i=>i.id!==id);
-  save(); render(); toast('削除しました');
-}
-
-/* ══════════════════════════════════════════════
-   renderChosa — 物件調査チェックリスト
-══════════════════════════════════════════════ */
-const CHOSA_ITEMS = [
-  {cat:'基本情報',items:['登記簿謄本の確認','公図の確認','地積測量図の確認','建物図面の確認','用途地域の確認','建蔽率・容積率の確認']},
-  {cat:'法令制限',items:['都市計画法の制限確認','建築基準法の制限確認','農地法の適用確認','国土法の届出要否','宅地造成規制区域の確認','土砂災害警戒区域の確認']},
-  {cat:'インフラ',items:['上水道の接続状況','下水道の接続状況','ガス引込みの有無','電気の引込み状況','前面道路の種別（公道/私道）','前面道路の幅員測定']},
-  {cat:'建物状況',items:['建築確認済証の確認','検査済証の確認','耐震診断結果の確認','石綿使用調査報告書の確認','既存住宅状況調査（インスペクション）','瑕疵保険の有無']},
-  {cat:'権利関係',items:['抵当権・根抵当権の確認','地上権・地役権の確認','賃借権の確認','差押えの有無','仮登記の有無','信託登記の有無']},
-  {cat:'環境・周辺',items:['騒音・振動の調査','日照・眺望の確認','ハザードマップの確認','近隣の嫌悪施設の有無','学区の確認','公共交通アクセス確認']},
-  {cat:'その他',items:['重要事項説明書の素案作成','告知事項の有無確認','管理規約の確認（マンション）','修繕積立金の確認（マンション）','滅失登記の要否確認','引渡し条件の確認']]
-];
-function renderChosa() {
-  const propId = D._chosaPropId || '';
-  const prop = D.properties.find(p=>p.id===propId);
-  const cl = D.checklists||{};
-  const propChecks = propId ? (cl[propId]||{}) : {};
-  const totalItems = CHOSA_ITEMS.reduce((s,c)=>s+c.items.length,0);
-  const doneItems = propId ? Object.values(propChecks).filter(Boolean).length : 0;
-  document.getElementById('cnt').innerHTML = `
-    <div style="margin-bottom:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <select style="max-width:300px" onchange="D._chosaPropId=this.value;render()">
-        <option value="">── 物件を選択 ──</option>
-        ${D.properties.map(p=>`<option value="${p.id}" ${p.id===propId?'selected':''}>${esc(p.name||p.address||'物件')}</option>`).join('')}
-      </select>
-      ${propId ? `<div style="font-size:12px;color:var(--text-muted)">${doneItems}/${totalItems} 完了</div>
-        <div style="flex:1;max-width:200px;background:var(--bg3);border-radius:4px;height:6px;overflow:hidden"><div style="height:6px;background:var(--accent);border-radius:4px;width:${Math.round(doneItems/totalItems*100)}%"></div></div>` : ''}
-    </div>
-    ${!propId ? `<div class="empty"><div class="empty-icon">🔍</div><div class="empty-title">物件を選択してください</div><div class="empty-desc">調査チェックリストを管理します</div></div>` :
-    CHOSA_ITEMS.map(cat=>`
-      <div class="card" style="margin-bottom:12px;padding:14px 16px">
-        <div style="font-weight:700;color:var(--accent);font-size:12px;margin-bottom:10px">📋 ${esc(cat.cat)}</div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px">
-          ${cat.items.map((item,j)=>{
-            const key=cat.cat+'_'+j;
-            const done=propChecks[key];
-            return `<label style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;cursor:pointer;border:1px solid ${done?'rgba(52,211,153,.3)':'var(--border)'};background:${done?'rgba(52,211,153,.08)':'var(--bg3)'}">
-              <input type="checkbox" ${done?'checked':''} onchange="toggleChosa('${propId}','${key}',this.checked)" style="width:14px;height:14px">
-              <span style="font-size:12px;color:${done?'var(--success)':'var(--text)'};${done?'text-decoration:line-through;opacity:.7':''}">${esc(item)}</span>
-            </label>`;
-          }).join('')}
-        </div>
-      </div>`).join('')}`;
-}
-function toggleChosa(propId,key,checked){
-  if(!D.checklists) D.checklists={};
-  if(!D.checklists[propId]) D.checklists[propId]={};
-  D.checklists[propId][key]=checked;
-  save(); render();
-}
-
-/* ══════════════════════════════════════════════
-   renderBaikai — 媒介契約
-══════════════════════════════════════════════ */
-function renderBaikai() {
-  const MED = D.mediations || [];
-  const filtered = MED.filter(m=>!q||[m.propName,m.custName,m.type].some(v=>(v||'').toLowerCase().includes(q)));
-  document.getElementById('cnt').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div style="font-size:13px;color:var(--text-muted)">媒介契約 ${MED.length}件</div>
-      <button class="btn btn-accent btn-sm" onclick="showBaikaiModal()">＋ 媒介契約追加</button>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr>
-          <th>締結日</th><th>物件名</th><th>依頼者</th><th>種別</th><th>有効期限</th><th>REINS登録期限</th><th>報酬上限</th><th>状況</th><th></th>
-        </tr></thead>
-        <tbody>
-          ${filtered.length ? filtered.map(m=>{
-            const exp = m.expDate ? new Date(m.expDate) : null;
-            const today = new Date();
-            const isExpired = exp && exp < today;
-            const daysLeft = exp ? Math.ceil((exp-today)/(1000*60*60*24)) : null;
-            return `<tr onclick="showBaikaiModal('${m.id}')">
-              <td>${esc(m.date||'')}</td>
-              <td style="font-weight:600;color:var(--text)">${esc(m.propName||'')}</td>
-              <td>${esc(m.custName||'')}</td>
-              <td><span class="badge badge-type">${esc(m.type||'')}</span></td>
-              <td style="color:${isExpired?'var(--danger)':daysLeft&&daysLeft<=7?'var(--warning)':'var(--text)'}">${esc(m.expDate||'')}${daysLeft!==null?` (${isExpired?'期限切れ':daysLeft+'日前'})`:''}</td>
-              <td style="font-size:12px">${esc(m.reinsDeadline||'')}</td>
-              <td style="font-size:12px">${m.maxFee ? m.maxFee.toLocaleString()+'円' : ''}</td>
-              <td><span class="badge ${m.active?'badge-募集中':'badge-見送り'}">${m.active?'有効':'終了'}</span></td>
-              <td onclick="event.stopPropagation()"><button class="btn btn-xs btn-secondary" onclick="delBaikai('${m.id}')">削除</button></td>
-            </tr>`;
-          }).join('') : `<tr><td colspan="9" style="text-align:center;padding:40px;color:var(--text-muted)">媒介契約がありません</td></tr>`}
-        </tbody>
-      </table>
-    </div>`;
-}
-function showBaikaiModal(id) {
-  const item = id ? (D.mediations||[]).find(m=>m.id===id) : null;
-  showModal(`<div class="modal"><div class="modal-hd"><div class="modal-title">📝 媒介契約</div><span class="modal-close" onclick="closeModal()">✕</span></div>
-    <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group"><label>締結日</label><input type="text" id="bk-date" value="${esc(item?.date||new Date().toISOString().slice(0,10))}" placeholder="YYYY-MM-DD" oninput="calcBaikaiDeadlines()"></div>
-        <div class="form-group"><label>媒介種別</label><select id="bk-type" onchange="calcBaikaiDeadlines()">
-          ${['専属専任媒介','専任媒介','一般媒介'].map(t=>`<option ${(item?.type||'専任媒介')===t?'selected':''}>${t}</option>`).join('')}
-        </select></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>物件名</label><input type="text" id="bk-prop" value="${esc(item?.propName||'')}" list="bk-prop-list"><datalist id="bk-prop-list">${D.properties.map(p=>`<option>${esc(p.name||p.address||'')}</option>`).join('')}</datalist></div>
-        <div class="form-group"><label>依頼者名</label><input type="text" id="bk-cust" value="${esc(item?.custName||'')}" list="bk-cust-list"><datalist id="bk-cust-list">${D.customers.map(c=>`<option>${esc(c.name||'')}</option>`).join('')}</datalist></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>有効期限（自動計算）</label><input type="text" id="bk-exp" value="${esc(item?.expDate||'')}" placeholder="自動計算されます" readonly></div>
-        <div class="form-group"><label>REINS登録期限（自動計算）</label><input type="text" id="bk-reins" value="${esc(item?.reinsDeadline||'')}" placeholder="自動計算されます" readonly></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>売買価格（万円）</label><input type="number" id="bk-price" value="${esc(item?.price||'')}" placeholder="3000" oninput="calcBaikaiMax()"></div>
-        <div class="form-group"><label>報酬上限（税抜）</label><input type="text" id="bk-maxfee" value="${item?.maxFee?item.maxFee.toLocaleString():''}" readonly placeholder="自動計算"></div>
-      </div>
-      <div class="form-group"><label>メモ</label><textarea id="bk-memo" rows="2">${esc(item?.memo||'')}</textarea></div>
-      <div class="form-group"><label><input type="checkbox" id="bk-active" ${(item?.active!==false)?'checked':''}> 有効な媒介契約</label></div>
-      <div style="font-size:11px;color:var(--text-muted);margin-top:8px;line-height:1.6">
-        ※ 有効期間：専属専任・専任=3ヶ月以内 / 一般=制限なし（自動で3ヶ月）<br>
-        ※ REINS登録期限：専属専任=締結から5日以内 / 専任=締結から7日以内（宅建業法34条の2）
-      </div>
-    </div>
-    <div class="modal-ft">
-      <button class="btn btn-secondary" onclick="closeModal()">キャンセル</button>
-      <button class="btn btn-accent" onclick="saveBaikai('${id||''}')">保存</button>
-    </div></div>`);
-  setTimeout(calcBaikaiDeadlines, 50);
-  setTimeout(calcBaikaiMax, 50);
-}
-function calcBaikaiDeadlines() {
-  const dateStr = document.getElementById('bk-date')?.value;
-  const type = document.getElementById('bk-type')?.value;
-  if (!dateStr || !type) return;
-  const d = new Date(dateStr);
-  if (isNaN(d)) return;
-  // 有効期限（3ヶ月）
-  const exp = new Date(d); exp.setMonth(exp.getMonth()+3);
-  document.getElementById('bk-exp').value = exp.toISOString().slice(0,10);
-  // REINS登録期限
-  let reinsDay = 0;
-  if (type==='専属専任媒介') reinsDay=5;
-  else if (type==='専任媒介') reinsDay=7;
-  if (reinsDay>0) {
-    const reins = new Date(d); reins.setDate(reins.getDate()+reinsDay);
-    document.getElementById('bk-reins').value = reins.toISOString().slice(0,10);
-  } else {
-    document.getElementById('bk-reins').value = '登録不要（一般媒介）';
-  }
-}
-function calcBaikaiMax() {
-  const price = parseInt(document.getElementById('bk-price')?.value||'0') * 10000;
-  if (!price) { document.getElementById('bk-maxfee').value=''; return; }
-  let fee;
-  if (price <= 2_000_000) fee = price * 0.05;
-  else if (price <= 4_000_000) fee = price * 0.04 + 20_000;
-  else fee = price * 0.03 + 60_000;
-  document.getElementById('bk-maxfee').value = Math.floor(fee).toLocaleString();
-}
-function saveBaikai(id) {
-  const propName = document.getElementById('bk-prop').value.trim();
-  if (!propName) { toast('物件名は必須です','err'); return; }
-  const price = parseInt(document.getElementById('bk-price').value||'0');
-  let maxFee = 0;
-  if (price) {
-    const p = price*10000;
-    if (p<=2000000) maxFee=Math.floor(p*.05);
-    else if (p<=4000000) maxFee=Math.floor(p*.04+20000);
-    else maxFee=Math.floor(p*.03+60000);
-  }
-  const item = {
-    id: id||uid(), date: document.getElementById('bk-date').value,
-    type: document.getElementById('bk-type').value,
-    propName, custName: document.getElementById('bk-cust').value,
-    expDate: document.getElementById('bk-exp').value,
-    reinsDeadline: document.getElementById('bk-reins').value,
-    price, maxFee, memo: document.getElementById('bk-memo').value,
-    active: document.getElementById('bk-active').checked, ts: Date.now()
-  };
-  if (!D.mediations) D.mediations=[];
-  const idx=D.mediations.findIndex(m=>m.id===id);
-  if (idx>=0) D.mediations[idx]=item; else D.mediations.unshift(item);
-  save(); closeModal(); render(); toast('保存しました','ok');
-}
-function delBaikai(id) {
-  if (!confirm('削除しますか？')) return;
-  D.mediations=(D.mediations||[]).filter(m=>m.id!==id);
-  save(); render(); toast('削除しました');
-}
-
-/* ══════════════════════════════════════════════
-   renderAnnai — 案内・申込
-══════════════════════════════════════════════ */
-function renderAnnai() {
-  const SH = D.showings || [];
-  document.getElementById('cnt').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div style="font-size:13px;color:var(--text-muted)">案内記録 ${SH.length}件</div>
-      <button class="btn btn-accent btn-sm" onclick="showAnnaiModal()">＋ 案内を追加</button>
-    </div>
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>案内日</th><th>物件名</th><th>顧客名</th><th>結果</th><th>次のアクション</th><th>メモ</th><th></th></tr></thead>
-        <tbody>
-          ${SH.length ? SH.map(s=>`
-            <tr>
-              <td>${esc(s.date||'')}</td>
-              <td style="font-weight:600;color:var(--text)">${esc(s.propName||'')}</td>
-              <td>${esc(s.custName||'')}</td>
-              <td><span class="badge badge-type">${esc(s.result||'')}</span></td>
-              <td style="font-size:12px">${esc(s.nextAction||'')}</td>
-              <td style="font-size:11px;color:var(--text-muted)">${esc(s.memo||'')}</td>
-              <td><button class="btn btn-xs btn-secondary" onclick="delAnnai('${s.id}')">削除</button></td>
-            </tr>`).join('') : `<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text-muted)">案内記録がありません</td></tr>`}
-        </tbody>
-      </table>
-    </div>`;
-}
-function showAnnaiModal() {
-  showModal(`<div class="modal"><div class="modal-hd"><div class="modal-title">🚗 案内を追加</div><span class="modal-close" onclick="closeModal()">✕</span></div>
-    <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group"><label>案内日</label><input type="text" id="an-date" value="${new Date().toISOString().slice(0,10)}" placeholder="YYYY-MM-DD"></div>
-        <div class="form-group"><label>結果</label><select id="an-result">
-          ${['検討中','再案内','申込','見送り'].map(r=>`<option>${r}</option>`).join('')}
-        </select></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>物件名</label><input type="text" id="an-prop" list="an-prop-list"><datalist id="an-prop-list">${D.properties.map(p=>`<option>${esc(p.name||p.address||'')}</option>`).join('')}</datalist></div>
-        <div class="form-group"><label>顧客名</label><input type="text" id="an-cust" list="an-cust-list"><datalist id="an-cust-list">${D.customers.map(c=>`<option>${esc(c.name||'')}</option>`).join('')}</datalist></div>
-      </div>
-      <div class="form-group"><label>次のアクション</label><input type="text" id="an-next" placeholder="再案内予定 / 申込書送付 など"></div>
-      <div class="form-group"><label>メモ</label><textarea id="an-memo" rows="3"></textarea></div>
-    </div>
-    <div class="modal-ft">
-      <button class="btn btn-secondary" onclick="closeModal()">キャンセル</button>
-      <button class="btn btn-accent" onclick="saveAnnai()">保存</button>
-    </div></div>`);
-}
-function saveAnnai() {
-  const item = {
-    id: uid(), date: document.getElementById('an-date').value,
-    propName: document.getElementById('an-prop').value,
-    custName: document.getElementById('an-cust').value,
-    result: document.getElementById('an-result').value,
-    nextAction: document.getElementById('an-next').value,
-    memo: document.getElementById('an-memo').value, ts: Date.now()
-  };
-  if (!D.showings) D.showings=[];
-  D.showings.unshift(item); save(); closeModal(); render(); toast('保存しました','ok');
-}
-function delAnnai(id) {
-  if (!confirm('削除しますか？')) return;
-  D.showings=(D.showings||[]).filter(s=>s.id!==id); save(); render(); toast('削除しました');
-}
-
-/* ══════════════════════════════════════════════
-   renderContract — 契約書・重説
-══════════════════════════════════════════════ */
-function renderContract() {
-  document.getElementById('cnt').innerHTML = `
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">
-      <div class="card" style="padding:20px;cursor:pointer" onclick="toast('契約書テンプレート機能は準備中です')">
-        <div style="font-size:28px;margin-bottom:10px">📋</div>
-        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">売買契約書（下書き）</div>
-        <div style="font-size:12px;color:var(--text-muted)">AI支援で売買契約書の下書きを生成します</div>
-      </div>
-      <div class="card" style="padding:20px;cursor:pointer" onclick="toast('重要事項説明書テンプレート機能は準備中です')">
-        <div style="font-size:28px;margin-bottom:10px">📄</div>
-        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">重要事項説明書（下書き）</div>
-        <div style="font-size:12px;color:var(--text-muted)">物件情報から重説の素案を生成します</div>
-      </div>
-      <div class="card" style="padding:20px;cursor:pointer" onclick="toast('賃貸借契約書テンプレート機能は準備中です')">
-        <div style="font-size:28px;margin-bottom:10px">🏠</div>
-        <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:6px">賃貸借契約書（下書き）</div>
-        <div style="font-size:12px;color:var(--text-muted)">賃貸借契約書の下書きを生成します</div>
-      </div>
-    </div>
-    <div style="margin-top:16px;padding:14px 16px;background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);font-size:12px;color:var(--text-muted);line-height:1.7">
-      ⚠️ AI生成の契約書・重説はあくまで下書きです。実際の取引では必ず宅地建物取引士による確認・署名押印を行ってください。
-    </div>`;
-}
-
-/* ══════════════════════════════════════════════
-   renderKosin — 賃貸の更新
-══════════════════════════════════════════════ */
-function renderKosin() {
-  const REN = D.renewals || [];
-  const today = new Date();
-  const twoMonths = new Date(); twoMonths.setMonth(twoMonths.getMonth()+2);
-  const upcoming = REN.filter(r => { if (!r.expDate||r.done) return false; const d=new Date(r.expDate); return d>=today && d<=twoMonths; });
-  document.getElementById('cnt').innerHTML = `
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px">
-      <div style="font-size:13px;color:var(--text-muted)">更新管理 ${REN.length}件</div>
-      <button class="btn btn-accent btn-sm" onclick="showKosinModal()">＋ 更新を追加</button>
-    </div>
-    ${upcoming.length ? `<div style="background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px">
-      <div style="font-weight:700;color:var(--warning);margin-bottom:8px">⚠️ 2ヶ月以内に更新期限を迎える契約（${upcoming.length}件）</div>
-      ${upcoming.map(r=>`<div style="font-size:12px;color:var(--text);display:flex;gap:12px;padding:4px 0;border-bottom:1px solid var(--border)">${esc(r.propName||'')} - ${esc(r.tenantName||'')} - <strong style="color:var(--warning)">${esc(r.expDate)}</strong></div>`).join('')}
-    </div>` : ''}
-    <div class="tbl-wrap">
-      <table>
-        <thead><tr><th>物件名</th><th>入居者</th><th>契約期間</th><th>満了日</th><th>家賃（月）</th><th>更新料</th><th>状況</th><th></th></tr></thead>
-        <tbody>
-          ${REN.length ? REN.map(r=>{
-            const exp=r.expDate?new Date(r.expDate):null;
-            const daysLeft=exp?Math.ceil((exp-today)/(1000*60*60*24)):null;
-            const isExp=exp&&exp<today;
-            return `<tr>
-              <td style="font-weight:600;color:var(--text)">${esc(r.propName||'')}</td>
-              <td>${esc(r.tenantName||'')}</td>
-              <td style="font-size:12px">${esc(r.startDate||'')} 〜 ${esc(r.expDate||'')}</td>
-              <td style="color:${isExp?'var(--danger)':daysLeft&&daysLeft<=60?'var(--warning)':'var(--text)'}">${esc(r.expDate||'')}</td>
-              <td>${r.rent?r.rent.toLocaleString()+'円':''}</td>
-              <td style="font-size:12px">${r.renewFee?r.renewFee.toLocaleString()+'円':''}</td>
-              <td><span class="badge ${r.done?'badge-成約':'badge-募集中'}">${r.done?'更新済':'更新待ち'}</span></td>
-              <td><button class="btn btn-xs btn-secondary" onclick="delKosin('${r.id}')">削除</button></td>
-            </tr>`;
-          }).join('') : `<tr><td colspan="8" style="text-align:center;padding:40px;color:var(--text-muted)">更新管理データがありません</td></tr>`}
-        </tbody>
-      </table>
-    </div>`;
-}
-function showKosinModal() {
-  showModal(`<div class="modal"><div class="modal-hd"><div class="modal-title">🔄 賃貸更新を追加</div><span class="modal-close" onclick="closeModal()">✕</span></div>
-    <div class="modal-body">
-      <div class="form-row">
-        <div class="form-group"><label>物件名</label><input type="text" id="ks-prop" list="ks-prop-list"><datalist id="ks-prop-list">${D.properties.map(p=>`<option>${esc(p.name||p.address||'')}</option>`).join('')}</datalist></div>
-        <div class="form-group"><label>入居者名</label><input type="text" id="ks-tenant"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>契約開始日</label><input type="text" id="ks-start" placeholder="YYYY-MM-DD"></div>
-        <div class="form-group"><label>契約満了日</label><input type="text" id="ks-exp" placeholder="YYYY-MM-DD"></div>
-      </div>
-      <div class="form-row">
-        <div class="form-group"><label>月額家賃（円）</label><input type="number" id="ks-rent"></div>
-        <div class="form-group"><label>更新料（円）</label><input type="number" id="ks-fee"></div>
-      </div>
-      <div class="form-group"><label><input type="checkbox" id="ks-done"> 更新済み</label></div>
-      <div class="form-group"><label>メモ</label><textarea id="ks-memo" rows="2"></textarea></div>
-    </div>
-    <div class="modal-ft">
-      <button class="btn btn-secondary" onclick="closeModal()">キャンセル</button>
-      <button class="btn btn-accent" onclick="saveKosin()">保存</button>
-    </div></div>`);
-}
-function saveKosin() {
-  const item = {
-    id:uid(), propName:document.getElementById('ks-prop').value,
-    tenantName:document.getElementById('ks-tenant').value,
-    startDate:document.getElementById('ks-start').value,
-    expDate:document.getElementById('ks-exp').value,
-    rent:parseInt(document.getElementById('ks-rent').value||'0')||0,
-    renewFee:parseInt(document.getElementById('ks-fee').value||'0')||0,
-    done:document.getElementById('ks-done').checked,
-    memo:document.getElementById('ks-memo').value, ts:Date.now()
-  };
-  if(!D.renewals) D.renewals=[];
-  D.renewals.unshift(item); save(); closeModal(); render(); toast('保存しました','ok');
-}
-function delKosin(id){
-  if(!confirm('削除しますか？')) return;
-  D.renewals=(D.renewals||[]).filter(r=>r.id!==id); save(); render(); toast('削除しました');
-}
-
-/* ══════════════════════════════════════════════
-   renderSim — 収支シミュレーション
-══════════════════════════════════════════════ */
-function renderSim() {
-  document.getElementById('cnt').innerHTML = `
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-      <div class="card" style="padding:20px">
-        <div class="card-header" style="margin:-20px -20px 16px;padding:12px 16px">💹 収益物件シミュレーション</div>
-        <div class="form-group"><label>物件価格（万円）</label><input type="number" id="sim-price" value="3000" oninput="calcSim()"></div>
-        <div class="form-group"><label>月額賃料（円）</label><input type="number" id="sim-rent" value="100000" oninput="calcSim()"></div>
-        <div class="form-group"><label>諸経費率（%）</label><input type="number" id="sim-cost" value="20" oninput="calcSim()"></div>
-        <div class="form-group"><label>自己資金（万円）</label><input type="number" id="sim-equity" value="600" oninput="calcSim()"></div>
-        <div class="form-group"><label>借入金利（%）</label><input type="number" id="sim-rate" value="1.5" step="0.1" oninput="calcSim()"></div>
-        <div class="form-group"><label>借入期間（年）</label><input type="number" id="sim-term" value="30" oninput="calcSim()"></div>
-      </div>
-      <div class="card" style="padding:20px" id="sim-result">
-        <div class="card-header" style="margin:-20px -20px 16px;padding:12px 16px">📊 計算結果</div>
-        <div style="color:var(--text-muted);font-size:12px">左のフォームに入力してください</div>
-      </div>
-    </div>`;
-  calcSim();
-}
-function calcSim() {
-  const price=parseFloat(document.getElementById('sim-price')?.value||0)*10000;
-  const rent=parseFloat(document.getElementById('sim-rent')?.value||0);
-  const costRate=parseFloat(document.getElementById('sim-cost')?.value||0)/100;
-  const equity=parseFloat(document.getElementById('sim-equity')?.value||0)*10000;
-  const rateY=parseFloat(document.getElementById('sim-rate')?.value||0)/100;
-  const term=parseFloat(document.getElementById('sim-term')?.value||0);
-  const res = document.getElementById('sim-result');
-  if (!res||!price||!rent) return;
-  const annualRent=rent*12;
-  const annualCost=annualRent*costRate;
-  const noi=annualRent-annualCost;
-  const gr=annualRent/price*100;
-  const nr=noi/price*100;
-  const loan=price-equity;
-  const rateM=rateY/12;
-  const months=term*12;
-  const monthly=loan>0&&rateM>0 ? loan*rateM*Math.pow(1+rateM,months)/(Math.pow(1+rateM,months)-1) : 0;
-  const annualDebt=monthly*12;
-  const cf=noi-annualDebt;
-  const ccr=equity>0 ? cf/equity*100 : 0;
-  const color=v=>v>=0?'var(--success)':'var(--danger)';
-  res.innerHTML=`
-    <div class="card-header" style="margin:-20px -20px 16px;padding:12px 16px">📊 計算結果</div>
-    <div style="display:grid;gap:10px">
-      ${[
-        ['表面利回り',gr.toFixed(2)+'%','var(--accent)'],
-        ['実質利回り（NOI）',nr.toFixed(2)+'%','var(--accent)'],
-        ['年間家賃収入',annualRent.toLocaleString()+'円','var(--text)'],
-        ['年間経費',annualCost.toLocaleString()+'円','var(--warning)'],
-        ['NOI（純収益）',noi.toLocaleString()+'円','var(--text)'],
-        ['月返済額',monthly?Math.round(monthly).toLocaleString()+'円':'—','var(--text)'],
-        ['年間返済額',annualDebt?annualDebt.toLocaleString()+'円':'—','var(--text)'],
-        ['年間CF',cf.toLocaleString()+'円',color(cf)],
-        ['CCR（自己資金利回り）',ccr.toFixed(2)+'%',color(ccr)],
-      ].map(([l,v,c])=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:var(--bg3);border-radius:6px;border:1px solid var(--border)">
-        <span style="font-size:12px;color:var(--text-muted)">${l}</span>
-        <span style="font-size:14px;font-weight:700;color:${c}">${v}</span>
-      </div>`).join('')}
-    </div>`;
-}
 
 /* ── Bootstrap ── */
 openIDB().then(async () => {
